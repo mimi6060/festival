@@ -1,3 +1,4 @@
+// Utility hooks
 export { useAuth } from './useAuth';
 export { usePagination } from './usePagination';
 export { useDebounce, useDebouncedCallback } from './useDebounce';
@@ -5,12 +6,10 @@ export { useWebSocket } from './useWebSocket';
 export type { WebSocketMessage, UseWebSocketOptions, UseWebSocketReturn } from './useWebSocket';
 export { useRealtimeData } from './useRealTimeData';
 export type { RealtimeStats, RealtimeTransaction, RealtimeAlert, UseRealtimeDataOptions, UseRealtimeDataReturn } from './useRealTimeData';
-export { useUsers, useUser, useCreateUser, useUpdateUser, useBanUser, useUnbanUser, useDeleteUser, userQueryKeys } from './useUsers';
-export type { CreateUserData, UpdateUserData } from './useUsers';
-export { useTicketCategories, useCreateCategory, useUpdateCategory, useDeleteCategory, ticketCategoryKeys } from './useTicketCategories';
 
-// Festival hooks
+// API Hooks - Re-export from api directory
 export {
+  // Festival hooks
   useFestivals,
   useFestival,
   useFestivalStats,
@@ -18,26 +17,67 @@ export {
   useUpdateFestival,
   useDeleteFestival,
   festivalQueryKeys,
-} from './api/useFestivals';
-
-// Program hooks (stages, artists, performances/lineup)
-export {
+  // Ticket category hooks
+  useTicketCategories,
+  useCreateCategory,
+  useUpdateCategory,
+  useDeleteCategory,
+  ticketCategoryQueryKeys,
+  // User hooks
+  useUsers,
+  useUser,
+  useCreateUser,
+  useUpdateUser,
+  useBanUser,
+  useUnbanUser,
+  useDeleteUser,
+  userQueryKeys,
+  // Artist hooks
+  useArtists,
+  useArtistsByFestival,
+  useArtist,
+  useArtistGenres,
+  useCreateArtist,
+  useUpdateArtist,
+  useDeleteArtist,
+  artistQueryKeys,
+  // Stage hooks
   useStages,
   useStage,
   useCreateStage,
   useUpdateStage,
   useDeleteStage,
-  useArtists,
-  useArtist,
-  useArtistsByFestival,
-  useGenres,
-  useCreateArtist,
-  useUpdateArtist,
-  useDeleteArtist,
+  stageQueryKeys,
+  // Lineup / Performance hooks
   useLineup,
   usePerformance,
   useCreatePerformance,
   useUpdatePerformance,
   useDeletePerformance,
   useCancelPerformance,
-} from './useProgram';
+  lineupQueryKeys,
+  // Vendor hooks
+  useVendors,
+  useVendor,
+  useCreateVendor,
+  useUpdateVendor,
+  useDeleteVendor,
+  useToggleVendorOpen,
+  vendorQueryKeys,
+  // POI hooks
+  usePois,
+  usePoi,
+  useCreatePoi,
+  useUpdatePoi,
+  useDeletePoi,
+  useTogglePoiActive,
+  poiQueryKeys,
+  // Camping hooks
+  useCampingZones,
+  useCampingZone,
+  useCreateCampingZone,
+  useUpdateCampingZone,
+  useDeleteCampingZone,
+  campingQueryKeys,
+} from './api';
+export type { UserListParams, CreateUserData, UpdateUserData, ArtistListParams, LineupParams } from './api';
